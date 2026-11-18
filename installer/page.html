@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Look &amp; Ask Setup</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --card: #ffffff; --ink: #16181d; --muted: #5d6370; --line: #dfe2e8;
+    --accent: #2f6fdb; --accent-soft: #e6eefc; --ok: #1f8a4c; --bad: #c43d3d; --warn: #a86b00;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121418; --card: #1b1e24; --ink: #e8eaee; --muted: #9aa1ad; --line: #2c3038;
+      --accent: #6b9cf0; --accent-soft: #1f2a3d; --ok: #4cc27d; --bad: #ef6b6b; --warn: #e0a83a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 16px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  .banner { background: var(--accent-soft); border-radius: 10px; padding: 10px 14px; margin-bottom: 18px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+            padding: 18px 20px; margin-bottom: 14px; }
+  h2 { font-size: 16px; margin: 0 0 4px; display: flex; gap: 10px; align-items: baseline; }
+  main { counter-reset: step; }
+  section:not(.hidden):has(h2 .n) { counter-increment: step; }
+  h2 .n { color: var(--accent); font-variant-numeric: tabular-nums; }
+  h2 .n::before { content: counter(step); }
+  .hint { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .pick { border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer;
+          display: block; }
+  .pick:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .pick input { margin: 0 8px 0 0; }
+  .pick b { font-weight: 600; }
+  .pick small { display: block; color: var(--muted); margin-top: 4px; font-size: 13px; }
+  .rows { display: grid; gap: 8px; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px;
+         border: 1px solid var(--line); }
+  .row label { flex: 1; cursor: pointer; display: flex; gap: 10px; align-items: center; }
+  .row small { color: var(--muted); }
+  .tag { font-size: 12px; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line);
+         color: var(--muted); white-space: nowrap; }
+  .tag.ok { color: var(--ok); border-color: currentColor; }
+  .tag.suggest { color: var(--accent); border-color: currentColor; }
+  .host { display: grid; grid-template-columns: 1fr 220px; gap: 10px; align-items: center; }
+  input[type=text] { width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line);
+                     background: var(--bg); color: var(--ink); font: inherit; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  button { font: inherit; padding: 9px 18px; border-radius: 9px; border: 1px solid var(--line);
+           background: var(--card); color: var(--ink); cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  .steps { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 4px; }
+  .steps li { display: flex; gap: 10px; align-items: center; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); flex: none; }
+  .running .dot { background: var(--warn); animation: pulse 1s infinite alternate; }
+  .ok .dot { background: var(--ok); }
+  .failed .dot { background: var(--bad); }
+  .failed { color: var(--bad); }
+  @keyframes pulse { to { opacity: .3; } }
+  pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px;
+        max-height: 300px; overflow: auto; font: 12.5px/1.45 var(--mono); white-space: pre-wrap;
+        word-break: break-word; margin: 0; }
+  .hidden { display: none; }
+  @media (max-width: 560px) { .host { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Look &amp; Ask Setup</h1>
+  <p class="sub">Choose how the team's laptops are connected, which laptop this is, and what it should install.</p>
+  <div id="banner" class="banner hidden"></div>
+
+  <section>
+    <h2><span class="n"></span> Network layout</h2>
+    <p class="hint">Every laptop in a demo must use the same layout. Single device also works for development:
+      every service runs here with its stub.</p>
+    <div class="cards" id="layouts"></div>
+  </section>
+
+  <section>
+    <h2><span class="n"></span> This laptop</h2>
+    <p class="hint" id="gpuHint"></p>
+    <div class="cards" id="devices"></div>
+  </section>
+
+  <section id="hostsBox">
+    <h2><span class="n"></span> Laptop addresses</h2>
+    <p class="hint">LAN IP or Tailscale name of each laptop (run <code>ipconfig</code> or check the Tailscale app).
+      This laptop's own entry can stay as it is.</p>
+    <div class="rows" id="hosts"></div>
+  </section>
+
+  <section>
+    <h2><span class="n"></span> Services to run here</h2>
+    <p class="hint">Ticked from the layout. Change only to try something out; the demo uses the layout's split.</p>
+    <div class="rows" id="services"></div>
+  </section>
+
+  <section>
+    <h2><span class="n"></span> Software</h2>
+    <p class="hint">Installed with winget. <span class="tag suggest">suggested</span> follows the services above.</p>
+    <div class="rows" id="tools"></div>
+    <div class="rows" style="margin-top:8px">
+      <div class="row"><label><input type="checkbox" id="cuda">
+        <span>Run Whisper on the NVIDIA GPU <small>(CUDA libraries for speech-to-text, about 1 GB)</small></span></label></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n"></span> Network access</h2>
+    <p class="hint">Other laptops can only reach this one's services through the Windows Firewall.</p>
+    <div class="rows">
+      <div class="row"><label><input type="checkbox" id="firewall" checked>
+        <span>Open this laptop's service ports <small>(asks for administrator permission once)</small></span></label></div>
+      <div class="row"><label><input type="checkbox" id="public">
+        <span>Also on Public networks <small>(school Wi-Fi and hotspots are often marked Public)</small></span></label></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="actions">
+      <button class="primary" id="installBtn">Install</button>
+      <button id="startBtn" disabled>Start services</button>
+      <button id="quitBtn">Close installer</button>
+    </div>
+  </section>
+
+  <section id="progressBox" class="hidden">
+    <h2>Progress</h2>
+    <ul class="steps" id="steps"></ul>
+    <pre id="log"></pre>
+  </section>
+</main>
+
+<script>
+const LAYOUT_TEXT = {
+  "single-device": ["Single device", "Everything on this laptop. The core demo, and the way to develop."],
+  "two-laptops": ["Two laptops", "RTX 3060 laptop: LLM, vision, speech-to-text. APU laptop: the rest."],
+  "three-laptops": ["Three laptops", "RTX 3060: LLM and vision. RTX 5070: speech-to-text. APU: the rest."],
+};
+const SERVICE_TEXT = {
+  webui: ["Web UI", "Gradio page", "Syed"],
+  orchestrator: ["Orchestrator", "calls the services, builds the answer", "Abdelmounaim"],
+  ocr: ["OCR", "text recognition, Tesseract", "Abdelmounaim"],
+  stt: ["Speech-to-text", "voice recognition, faster-whisper", "Sabit"],
+  llm_vision: ["LLM and vision", "text generation and image recognition", "Arshdeep"],
+};
+const TOOL_TEXT = {
+  git: "version control, needed by everyone",
+  vscode: "editor",
+  tesseract: "OCR engine used by the OCR service",
+  ollama: "model server for the LLM and vision service; downloads the model too",
+  lmstudio: "backup model server; runs on AMD Radeon graphics through Vulkan",
+  tailscale: "reach the other laptops from home while developing",
+};
+const $ = id => document.getElementById(id);
+let INFO = null;
+const state = { layout: "single-device", device: null, hosts: {} };
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function layout() { return INFO.layouts[state.layout]; }
+
+function renderLayouts() {
+  $("layouts").innerHTML = Object.keys(INFO.layouts).map(name => `
+    <label class="pick"><input type="radio" name="layout" value="${name}" ${name === state.layout ? "checked" : ""}>
+      <b>${LAYOUT_TEXT[name][0]}</b><small>${LAYOUT_TEXT[name][1]}</small></label>`).join("");
+  document.querySelectorAll("input[name=layout]").forEach(r => r.onchange = () => {
+    state.layout = r.value; state.device = null; renderAll();
+  });
+}
+
+function renderDevices() {
+  const devs = layout().devices;
+  if (!state.device || !devs[state.device]) state.device = Object.keys(devs)[0];
+  $("devices").innerHTML = Object.entries(devs).map(([id, d]) => {
+    const runs = Object.entries(layout().services).filter(([, s]) => s.device === id)
+      .map(([s]) => SERVICE_TEXT[s][0]).join(", ");
+    return `<label class="pick"><input type="radio" name="device" value="${id}" ${id === state.device ? "checked" : ""}>
+      <b>${esc(d.label || id)}</b><small>Runs: ${runs}</small></label>`;
+  }).join("");
+  document.querySelectorAll("input[name=device]").forEach(r => r.onchange = () => {
+    state.device = r.value; renderServices(); renderTools();
+  });
+}
+
+function renderHosts() {
+  const devs = layout().devices;
+  const multi = state.layout !== "single-device";
+  $("hostsBox").classList.toggle("hidden", !multi);
+  $("hosts").innerHTML = Object.entries(devs).map(([id, d]) => `
+    <div class="row host"><span>${esc(d.label || id)}</span>
+      <input type="text" data-host="${id}" value="${esc(state.hosts[id] || d.host || "")}"></div>`).join("");
+  document.querySelectorAll("[data-host]").forEach(i => i.oninput = () => state.hosts[i.dataset.host] = i.value);
+}
+
+function renderServices() {
+  const placed = Object.entries(layout().services).filter(([, s]) => s.device === state.device).map(([s]) => s);
+  $("services").innerHTML = Object.entries(SERVICE_TEXT).map(([id, [name, what, owner]]) => {
+    const port = layout().services[id].port;
+    return `<div class="row"><label><input type="checkbox" data-svc="${id}" ${placed.includes(id) ? "checked" : ""}>
+      <span>${name} <small>${what} · port ${port}</small></span></label><span class="tag">${owner}</span></div>`;
+  }).join("");
+  document.querySelectorAll("[data-svc]").forEach(c => c.onchange = renderTools);
+}
+
+function chosenServices() {
+  return [...document.querySelectorAll("[data-svc]:checked")].map(c => c.dataset.svc);
+}
+
+function suggestedTools() {
+  const s = chosenServices();
+  const out = new Set(["git"]);
+  if (s.includes("ocr")) out.add("tesseract");
+  if (s.includes("llm_vision")) out.add("ollama");
+  if (state.device === "apu") out.add("lmstudio");
+  if (state.layout !== "single-device") out.add("tailscale");
+  return out;
+}
+
+function renderTools() {
+  const sug = suggestedTools();
+  $("tools").innerHTML = Object.entries(INFO.tools).map(([id, t]) => {
+    const tag = t.installed ? `<span class="tag ok">installed</span>` : sug.has(id) ? `<span class="tag suggest">suggested</span>` : "";
+    return `<div class="row"><label><input type="checkbox" data-tool="${id}" ${sug.has(id) && !t.installed ? "checked" : ""}>
+      <span>${t.label} <small>${TOOL_TEXT[id]}</small></span></label>${tag}</div>`;
+  }).join("");
+  const stt = chosenServices().includes("stt");
+  $("cuda").disabled = !stt;
+  $("cuda").checked = stt && INFO.nvidia;
+}
+
+function renderAll() { renderLayouts(); renderDevices(); renderHosts(); renderServices(); renderTools(); }
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(body)});
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || r.statusText);
+  return data;
+}
+
+async function install() {
+  const multi = state.layout !== "single-device";
+  if (multi) {
+    const missing = Object.keys(layout().devices).filter(d => d !== state.device && !(state.hosts[d] || "").trim());
+    if (missing.length) { alert("Fill in the address of: " + missing.join(", ")); return; }
+  }
+  const choice = {
+    layout: state.layout, this_device: state.device, hosts: state.hosts, services: chosenServices(),
+    tools: [...document.querySelectorAll("[data-tool]:checked")].map(c => c.dataset.tool),
+    cuda: $("cuda").checked, firewall: $("firewall").checked, public: $("public").checked,
+  };
+  try { await api("/api/install", choice); } catch (e) { alert(e.message); return; }
+  $("installBtn").disabled = true;
+  $("progressBox").classList.remove("hidden");
+  poll();
+}
+
+async function poll() {
+  const p = await api("/api/progress");
+  $("steps").innerHTML = p.steps.map(s => `<li class="${s.status}"><span class="dot"></span>${esc(s.name)}</li>`).join("");
+  const log = $("log"), atEnd = log.scrollTop + log.clientHeight >= log.scrollHeight - 20;
+  log.textContent = p.log.join("\n");
+  if (atEnd) log.scrollTop = log.scrollHeight;
+  if (p.running) { setTimeout(poll, 800); return; }
+  $("installBtn").disabled = false;
+  $("installBtn").textContent = "Install again";
+  $("startBtn").disabled = false;
+  const failed = p.steps.filter(s => s.status === "failed").length;
+  banner(failed ? `${failed} step(s) failed; the log shows why. Fix it and press Install again.`
+                : "Done. Press Start services to run this laptop's part.");
+}
+
+function banner(text) { $("banner").textContent = text; $("banner").classList.remove("hidden"); }
+
+async function init() {
+  INFO = await api("/api/info");
+  const ex = INFO.existing || {};
+  if (ex.layout && INFO.layouts[ex.layout]) state.layout = ex.layout;
+  if (ex.this_device) state.device = ex.this_device;
+  state.hosts = ex.hosts || {};
+  $("gpuHint").textContent = INFO.gpus.length ? "Graphics found: " + INFO.gpus.join(", ") : "";
+  if (INFO.dry_run) banner("Dry run: commands are logged, not run.");
+  else if (!INFO.windows) banner("This installer is for Windows. On Linux, use ./run.sh.");
+  renderAll();
+  if (ex.run_here) document.querySelectorAll("[data-svc]").forEach(c => c.checked = ex.run_here.includes(c.dataset.svc));
+  $("installBtn").onclick = install;
+  $("startBtn").onclick = () => api("/api/start", {}).then(() => banner("Services starting in a new window."));
+  $("quitBtn").onclick = () => api("/api/quit", {}).then(() => { document.body.innerHTML =
+    "<main><h1>Installer closed</h1><p class='sub'>This tab can be closed.</p></main>"; });
+}
+init().catch(e => banner("Could not load: " + e.message));
+</script>
+</body>
+</html>

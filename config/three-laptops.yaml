@@ -1,0 +1,20 @@
+# Three-laptop mode: LLM and vision on the RTX 3060 laptop, speech-to-text on the RTX 5070
+# laptop, orchestrator, OCR and web UI on the APU laptop.
+# Hosts are placeholders; each laptop sets the real addresses (LAN IP or Tailscale name)
+# in its own config/config.yaml.
+devices:
+  rtx3060: {host: 192.168.50.10, label: "Arshdeep: Legion 5, RTX 3060, Arch Linux"}
+  apu:     {host: 192.168.50.11, label: "Abdelmounaim: Ryzen AI APU, Windows"}
+  rtx5070: {host: 192.168.50.12, label: "Yasar: RTX 5070, Windows 11"}
+
+services:
+  llm_vision:   {device: rtx3060, port: 8001}
+  stt:          {device: rtx5070, port: 8002}
+  ocr:          {device: apu, port: 8003}
+  orchestrator: {device: apu, port: 8000}
+  webui:        {device: apu, port: 7860}
+
+backend:
+  base_url: http://127.0.0.1:11434/v1
+  model: gemma3:4b
+  vision_model: gemma3:4b

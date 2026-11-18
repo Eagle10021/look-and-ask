@@ -1,0 +1,17 @@
+# Single-device mode: every service on one laptop (the core demo).
+# Works on any laptop with the stub services; the real LLM needs a 6 GB+ NVIDIA GPU.
+devices:
+  local: {host: 127.0.0.1, label: "This laptop"}
+
+services:
+  llm_vision:   {device: local, port: 8001}
+  stt:          {device: local, port: 8002}
+  ocr:          {device: local, port: 8003}
+  orchestrator: {device: local, port: 8000}
+  webui:        {device: local, port: 7860}
+
+# OpenAI-compatible model server used by llm_vision (Ollama by default).
+backend:
+  base_url: http://127.0.0.1:11434/v1
+  model: gemma3:4b
+  vision_model: gemma3:4b

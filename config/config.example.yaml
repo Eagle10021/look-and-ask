@@ -1,0 +1,25 @@
+# This laptop's own settings. Copy to config/config.yaml (not kept in Git) and edit,
+# or let the Windows installer (installer/install.bat) write it.
+
+layout: single-device        # single-device | two-laptops | three-laptops
+this_device: local           # a device name from that layout: local | rtx3060 | apu | rtx5070
+
+# Real address of every laptop in the layout (LAN IP or Tailscale name)
+hosts:
+  rtx3060: 192.168.50.10
+  apu: 192.168.50.11
+  rtx5070: 192.168.50.12
+
+# Optional: start these services here instead of what the layout says
+# run_here: [webui]
+
+# Optional: run Whisper on an NVIDIA GPU (installs requirements/stt-cuda.txt)
+cuda: false
+
+# Optional: tesseract.exe location on Windows
+# tesseract_cmd: 'C:\Program Files\Tesseract-OCR\tesseract.exe'
+
+# Optional: a different model server for llm_vision, e.g. llama.cpp or LM Studio
+# backend:
+#   base_url: http://127.0.0.1:8090/v1     # llama.cpp; LM Studio is :1234/v1
+#   model: qwen3:8b

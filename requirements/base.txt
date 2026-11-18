@@ -1,0 +1,6 @@
+# Shared by every service
+fastapi==0.164.0
+uvicorn==0.54.0
+httpx==0.28.1
+PyYAML==6.0.3
+python-multipart==0.0.34
