@@ -4,18 +4,20 @@ Prepared by: Yasar Yalcin
 
 ## Purpose
 
-Check whether the application understands a recorded question
-and answers correctly using the uploaded image.
+Check whether the application answers recorded and typed questions
+correctly using an uploaded image and warns the user when no image
+is provided.
 
 ## Sources
 
-- Image: Cisco, Module 14: Transport Layer, page 28.
+- Images: Cisco, Module 14: Transport Layer, pages 28–29.
 - Audio: AI-generated using ElevenLabs, Roger voice.
 
 ## Test Conditions
 
-Run these tests when the real OCR, vision, speech-to-text,
+Run TC01–TC04 when the real OCR, vision, speech-to-text,
 and text generation services are connected.
+TC05 can be checked as soon as the web interface is running.
 
 Expected answers are based on the source image.
 Actual answers must be recorded after running the application.
@@ -133,6 +135,77 @@ Computer B sends a FIN to computer A.
   in step three.
 
 ### Actual Answer
+
+Not recorded yet.
+
+### Result
+
+Not run yet.
+
+## TC04 – Typed Question
+
+### Input Files
+
+- Image: tcp-connection.png
+- Audio: None
+
+### Typed Question
+
+What does computer A send to computer B in step one?
+
+### Expected Answer
+
+Computer A sends a SYN to computer B.
+
+### Steps
+
+1. Open the Look & Ask web page.
+2. Upload tcp-connection.png.
+3. Leave the audio input empty.
+4. Enter the question in the typed question field.
+5. Click Ask.
+6. Check the answer.
+
+### Pass Criteria
+
+The application accepts the typed question without audio
+and correctly identifies SYN as the flag sent from A to B
+in step one.
+
+### Actual Answer
+
+Not recorded yet.
+
+### Result
+
+Not run yet.
+
+## TC05 – Missing Image
+
+### Inputs
+
+- Image: None
+- Audio: None
+- Typed question: What happens in step one?
+
+### Expected Result
+
+The application asks the user to upload an image.
+
+### Steps
+
+1. Open the Look & Ask web page.
+2. Ensure the image and audio inputs are empty.
+3. Type: What happens in step one?
+4. Click Ask.
+5. Check the warning message.
+
+### Pass Criteria
+
+The application displays a warning requesting an image
+and does not generate an answer.
+
+### Actual Result
 
 Not recorded yet.
 
