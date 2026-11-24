@@ -207,8 +207,9 @@ and does not generate an answer.
 
 ### Actual Result
 
-Not recorded yet.
+The application displayed "Upload a photo first."
+No answer was generated.
 
 ### Result
 
-Not run yet.
+PASS – November 24, 2026.
