@@ -32,7 +32,7 @@ DRY_RUN = "--dry-run" in sys.argv
 WINDOWS = sys.platform == "win32"
 
 LAYOUTS = ("single-device", "two-laptops", "three-laptops")
-SERVICE_PORTS_FALLBACK = {"webui": 7860, "orchestrator": 8000, "llm_vision": 8001, "stt": 8002, "ocr": 8003}
+SERVICE_PORTS_FALLBACK = {"webui": 7860, "orchestrator": 8010, "llm_vision": 8001, "stt": 8002, "ocr": 8003}
 
 # winget package ids; `check` finds an existing install
 TOOLS = {

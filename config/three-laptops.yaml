@@ -11,7 +11,7 @@ services:
   llm_vision:   {device: rtx3060, port: 8001}
   stt:          {device: rtx5070, port: 8002}
   ocr:          {device: apu, port: 8003}
-  orchestrator: {device: apu, port: 8000}
+  orchestrator: {device: apu, port: 8010}
   webui:        {device: apu, port: 7860}
 
 backend:

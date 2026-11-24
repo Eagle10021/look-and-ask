@@ -74,7 +74,7 @@ this is.
 | Service | Port | single-device | two-laptops | three-laptops |
 |---|---|---|---|---|
 | Web UI (Gradio) | 7860 | this laptop | APU | APU |
-| Orchestrator | 8000 | this laptop | APU | APU |
+| Orchestrator | 8010 | this laptop | APU | APU |
 | LLM and vision | 8001 | this laptop | RTX 3060 | RTX 3060 |
 | Speech-to-text | 8002 | this laptop | RTX 3060 | RTX 5070 |
 | OCR | 8003 | this laptop | APU | APU |

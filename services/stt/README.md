@@ -44,7 +44,7 @@ the RTX 3060 laptop, and the orchestrator, OCR and web UI on the APU laptop.
 |---|---|
 | Put the laptops on one network | Gigabit switch or shared LAN, or Tailscale names instead of IPs. |
 | Tell each laptop the real addresses | `hosts:` in each laptop's own `config/config.yaml` (not in Git). Copy from `config/config.example.yaml`, or let `installer\install.bat` write it. |
-| Open the ports on Windows | Firewall rules for 8000, 8002, 8003 and 7860 (the installer page can add them). Port 8001 on the 3060 laptop must be reachable from the APU laptop. |
+| Open the ports on Windows | Firewall rules for 8010, 8002, 8003 and 7860 (the installer page can add them). Port 8001 on the 3060 laptop must be reachable from the APU laptop. |
 | Check each service from another laptop | `curl http://<host>:<port>/health`, or the **Check services** button in the web UI. |
 | Print the layout | `./run.sh --list` or `.\run.ps1 -List` on every laptop. |
 | Measure | The web UI shows per-step timings in each layout; record both for the report. |

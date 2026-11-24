@@ -46,9 +46,9 @@ Add fields if needed, but do not rename or remove existing ones without telling 
 
 ```
 ./run.sh --list                                # shows the layout and every URL
-curl http://127.0.0.1:8000/status
+curl http://127.0.0.1:8010/status
 curl -F image=@samples/<photo>.jpg -F question="What does step 3 want me to measure?" \
-     http://127.0.0.1:8000/ask
+     http://127.0.0.1:8010/ask
 ```
 
 Branch: `orchestrator`.
