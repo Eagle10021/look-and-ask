@@ -10,10 +10,35 @@ recognition (OCR), text generation (LLM), image recognition (vision model) and v
 | | Member | Owns | GitHub |
 |---|---|---|---|
 | M1 | Arshdeep Sahota | LLM and vision service, repo, architecture | Eagle10021 |
-| M2 | Sabit Naim | Speech-to-text, network setup | (pending) |
+| M2 | Sabit Naim | Speech-to-text, network setup | sniM7 |
 | M3 | Abdelmounaim (Mano) Aouf | Orchestrator, OCR | Abdelmounaim-Aouf |
 | M4 | Syed Razi | Web UI, proposal and report editor | Syed-Razi |
 | M5 | Yasar Yalcin | Test data, voice generation (stretch), presentation | yasaryalcin314 |
+
+## Status
+
+Only the scaffolding exists so far. Every service is a **stub** that returns fixed output, and no
+real model has been wired in yet. The checklist follows the work plan in the proposal; tick a box
+in the pull request that finishes the item.
+
+| Done | Item | Weeks | Owner | Branch |
+|---|---|---|---|---|
+| [x] | Repo, branches, folder structure, config files, Windows setup page | 10 | M1 | `main` |
+| [x] | Proposal drafted (`docs/proposal`) | 10-11 | M1, M3, M4 | `documentation` |
+| [ ] | LLM and vision service: call the model server for `/describe` and `/answer` | 11-12 | M1 | `vision-llm` |
+| [ ] | Speech-to-text service: faster-whisper for `/transcribe` | 11-12 | M2 | `stt` |
+| [ ] | OCR service: real text recognition for `/ocr` | 11-12 | M3 | `ocr` |
+| [ ] | Orchestrator: run OCR, vision and speech in parallel, then ask the LLM | 11-12 | M3 | `orchestrator` |
+| [ ] | Web UI: Gradio page and editable transcript | 11-12 | M4 | `Syed-Razi` |
+| [ ] | Test samples (photos, audio clips) and test plan in `samples/` | 11 | M5 | `yasaryalcin314` |
+| [ ] | Three-laptop network setup and timing tests | 12 | M2 | `sabit` |
+| [ ] | Integration testing and fixes | 12 | M1 | `main` |
+| [ ] | Voice generation with Piper (stretch) | 12 | M5 | `yasaryalcin314` |
+| [ ] | Final report (`docs/report`) | 12-13 | M4 | `documentation` |
+| [ ] | Presentation slides, demo script and video (`docs/presentation`) | 12-13 | M5 | `documentation` |
+
+Core scope is the full flow (photo, spoken question, answer) on one laptop. The three-laptop split
+and Piper voice output are stretch goals and start only after the core demo works.
 
 ## Setup
 
