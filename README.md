@@ -40,6 +40,20 @@ in the pull request that finishes the item.
 Core scope is the full flow (photo, spoken question, answer) on one laptop. The three-laptop split
 and Piper voice output are stretch goals and start only after the core demo works.
 
+### Guides for each owner
+
+Each guide lists the tools to use, what each is for, what to build, the contract other services
+depend on, and how to test.
+
+| Owner | Guide |
+|---|---|
+| M1 Arshdeep: LLM and vision | [services/llm_vision/README.md](services/llm_vision/README.md) |
+| M2 Sabit: speech-to-text, network setup | [services/stt/README.md](services/stt/README.md) |
+| M3 Abdelmounaim: OCR | [services/ocr/README.md](services/ocr/README.md) |
+| M3 Abdelmounaim: orchestrator | [services/orchestrator/README.md](services/orchestrator/README.md) |
+| M4 Syed: web UI | [services/webui/README.md](services/webui/README.md) |
+| M5 Yasar: test data, Piper, presentation | [samples/README.md](samples/README.md) |
+
 ## Setup
 
 **Windows:** double-click `installer\install.bat`. It installs Python 3.12 if needed and opens a setup
