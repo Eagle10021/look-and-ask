@@ -29,7 +29,7 @@ in the pull request that finishes the item.
 | [ ] | Speech-to-text service: faster-whisper for `/transcribe` | 11-12 | M2 | `stt` |
 | [ ] | OCR service: real text recognition for `/ocr` | 11-12 | M3 | `ocr` |
 | [ ] | Orchestrator: run OCR, vision and speech in parallel, then ask the LLM | 11-12 | M3 | `orchestrator` |
-| [ ] | Web UI: Gradio page and editable transcript | 11-12 | M4 | `Syed-Razi` |
+| [x] | Web UI: Gradio page and editable transcript | 11-12 | M4 | `Syed-Razi` |
 | [ ] | Test samples (photos, audio clips) and test plan in `samples/` | 11 | M5 | `yasaryalcin314` |
 | [ ] | Three-laptop network setup and timing tests | 12 | M2 | `sabit` |
 | [ ] | Integration testing and fixes | 12 | M1 | `main` |
@@ -74,7 +74,7 @@ this is.
 | Service | Port | single-device | two-laptops | three-laptops |
 |---|---|---|---|---|
 | Web UI (Gradio) | 7860 | this laptop | APU | APU |
-| Orchestrator | 8000 | this laptop | APU | APU |
+| Orchestrator | 8010 | this laptop | APU | APU |
 | LLM and vision | 8001 | this laptop | RTX 3060 | RTX 3060 |
 | Speech-to-text | 8002 | this laptop | RTX 3060 | RTX 5070 |
 | OCR | 8003 | this laptop | APU | APU |

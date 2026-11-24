@@ -7,7 +7,7 @@ services:
   llm_vision:   {device: local, port: 8001}
   stt:          {device: local, port: 8002}
   ocr:          {device: local, port: 8003}
-  orchestrator: {device: local, port: 8000}
+  orchestrator: {device: local, port: 8010}
   webui:        {device: local, port: 7860}
 
 # OpenAI-compatible model server used by llm_vision (Ollama by default).
