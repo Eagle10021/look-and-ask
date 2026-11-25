@@ -4,212 +4,77 @@ Prepared by: Yasar Yalcin
 
 ## Purpose
 
-Check whether the application answers recorded and typed questions
-correctly using an uploaded image and warns the user when no image
-is provided.
+Check whether Look & Ask reads an uploaded image, understands a recorded
+or typed question, and answers using the image. Also check what happens
+when no image is provided.
 
 ## Sources
 
-- Images: Cisco, Module 14: Transport Layer, pages 28–29.
-- Audio: AI-generated using ElevenLabs, Roger voice.
+- `tcp-connection.png`: Cisco, Module 14: Transport Layer, page 28.
+- `tcp-termination.png`: Cisco, Module 14: Transport Layer, page 29.
+- `computer-system.png` and `ice-cream-table.png`: Source details pending.
+- `ghg-table.png` and `ghg-chart.png`: Yasar Yalcin, *Reducing Greenhouse Gas Emissions in Canada: A Polynomial Model Forecast*, PDF pages 2 and 3, respectively. The report credits Environment and Climate Change Canada for the emissions data.
+- `computer-lab-straight.jpeg` and `computer-lab-angled.jpeg`: Original handwritten note and photos by Yasar Yalcin.
+- Audio questions: AI-generated using ElevenLabs, Roger voice.
+
+## Current Coverage
+
+- Eight images and eight audio files.
+- Diagrams, tables, a graph, and straight and angled photos of the same handwritten note.
+- A typed question and a missing-image validation test.
+- A separate dim-light photo and audio examples with different accents or background noise are still pending.
 
 ## Test Conditions
 
-Run TC01–TC04 when the real OCR, vision, speech-to-text,
-and text generation services are connected.
-TC05 can be checked as soon as the web interface is running.
-
-Expected answers are based on the source image.
-Actual answers must be recorded after running the application.
-Different wording is acceptable if the meaning is correct.
-
-## TC01 – TCP Connection Establishment
-
-### Input Files
-
-- Image: tcp-connection.png
-- Audio: tcp-connection.mp3
-
-### Recorded Question
-
-What does computer A send to computer B in step three?
-
-### Expected Answer
-
-Computer A sends an ACK to computer B.
-
-### Steps
-
-1. Open the Look & Ask web page.
-2. Upload tcp-connection.png.
-3. Upload tcp-connection.mp3.
-4. Leave the typed question field empty so the audio is used.
-5. Click Ask.
-6. Check the transcript and answer.
-
-### Pass Criteria
-
-- The transcript matches the recorded question in meaning.
-- The answer identifies ACK as the message sent from A to B
-  in step three.
-
-### Actual Answer
-
-Not recorded yet.
-
-### Result
-
-Not run yet.
-
-## TC02 – TCP Server Response
-
-### Input Files
-
-- Image: tcp-connection.png
-- Audio: tcp-step2.mp3
-
-### Recorded Question
-
-What does computer B send to computer A in step two?
-
-### Expected Answer
-
-Computer B sends SYN and ACK to computer A.
-
-### Steps
-
-1. Open the Look & Ask web page.
-2. Upload tcp-connection.png.
-3. Upload tcp-step2.mp3.
-4. Leave the typed question field empty so the audio is used.
-5. Click Ask.
-6. Check the transcript and answer.
-
-### Pass Criteria
-
-- The transcript matches the recorded question in meaning.
-- The answer identifies both SYN and ACK as the flags sent
-  from B to A in step two.
-
-### Actual Answer
-
-Not recorded yet.
-
-### Result
-
-Not run yet.
-
-## TC03 – TCP Session Termination
-
-### Input Files
-
-- Image: tcp-termination.png
-- Audio: tcp-termination.mp3
-
-### Sources
-
-- Image: Cisco, Module 14: Transport Layer, page 29.
-- Audio: AI-generated using ElevenLabs, Roger voice.
-
-### Recorded Question
-
-What does computer B send to computer A in step three?
-
-### Expected Answer
-
-Computer B sends a FIN to computer A.
-
-### Steps
-
-1. Open the Look & Ask web page.
-2. Upload tcp-termination.png.
-3. Upload tcp-termination.mp3.
-4. Leave the typed question field empty so the audio is used.
-5. Click Ask.
-6. Check the transcript and answer.
-
-### Pass Criteria
-
-- The transcript matches the recorded question in meaning.
-- The answer identifies FIN as the flag sent from B to A
-  in step three.
-
-### Actual Answer
-
-Not recorded yet.
-
-### Result
-
-Not run yet.
-
-## TC04 – Typed Question
-
-### Input Files
-
-- Image: tcp-connection.png
-- Audio: None
-
-### Typed Question
-
-What does computer A send to computer B in step one?
-
-### Expected Answer
-
-Computer A sends a SYN to computer B.
-
-### Steps
-
-1. Open the Look & Ask web page.
-2. Upload tcp-connection.png.
-3. Leave the audio input empty.
-4. Enter the question in the typed question field.
-5. Click Ask.
-6. Check the answer.
-
-### Pass Criteria
-
-The application accepts the typed question without audio
-and correctly identifies SYN as the flag sent from A to B
-in step one.
-
-### Actual Answer
-
-Not recorded yet.
-
-### Result
-
-Not run yet.
-
-## TC05 – Missing Image
-
-### Inputs
-
-- Image: None
-- Audio: None
-- Typed question: What happens in step one?
-
-### Expected Result
-
-The application asks the user to upload an image.
-
-### Steps
-
-1. Open the Look & Ask web page.
-2. Ensure the image and audio inputs are empty.
-3. Type: What happens in step one?
-4. Click Ask.
-5. Check the warning message.
-
-### Pass Criteria
-
-The application displays a warning requesting an image
-and does not generate an answer.
-
-### Actual Result
-
-The application displayed "Upload a photo first."
-No answer was generated.
-
-### Result
-
-PASS – November 24, 2026.
+Run the integrated tests when the OCR, vision, speech-to-text, and text
+generation services are connected and processing actual inputs. TC05
+can be run as soon as the web interface is available.
+
+Different wording is acceptable if the answer has the same meaning.
+Use `Not run` for pending integrated checks and `N/A` when a check
+does not apply.
+
+## Test Summary
+
+| Sample | Question | Expected answer (short) | OCR ok? | Transcript ok? | Answer ok? | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| TC01: `tcp-connection.png` + `tcp-connection.mp3` | What does computer A send to computer B in step three? | A sends ACK to B. | Not run | Not run | Not run | Initial run returned unrelated circuit-lab output. Integrated retest pending. |
+| TC02: `tcp-connection.png` + `tcp-step2.mp3` | What does computer B send to computer A in step two? | B sends SYN and ACK to A. | Not run | Not run | Not run | Both flags must be identified. |
+| TC03: `tcp-termination.png` + `tcp-termination.mp3` | What does computer B send to computer A in step three? | B sends FIN to A. | Not run | Not run | Not run | Check the flag and direction. |
+| TC04: `tcp-connection.png`, typed question | What does computer A send to computer B in step one? | A sends SYN to B. | Not run | N/A | Not run | Leave audio empty. |
+| TC05: No image or audio, typed question | What happens in step one? | Request an image. | N/A | N/A | N/A | PASS on November 24, 2026. The app displayed “Upload a photo first.” No answer was generated. |
+| TC06: `computer-system.png` + `computer-system.mp3` | What connects the CPU to the memory? | A bus. | Not run | Not run | Not run | Check the connection between the CPU and memory. |
+| TC07: `ice-cream-table.png` + `ice-cream-table.mp3` | What are the ice cream sales at 25.1 degrees Celsius? | $614. | Not run | Not run | Not run | Check the correct table row. |
+| TC08: `ghg-table.png` + `ghg-table.mp3` | According to the table, what were Canada's greenhouse gas emissions in 1990? | 606 Mt CO₂ equivalent. | Not run | Not run | Not run | Check the year, value, and unit. |
+| TC09: `ghg-chart.png` + `ghg-chart.mp3` | What does the horizontal axis represent? | Year. | Not run | Not run | Not run | Check the horizontal axis label. |
+| TC10: `computer-lab-straight.jpeg` + `computer-lab.mp3` | Which website should you visit in step three? | Brightspace. | Not run | Not run | Not run | Straight photo of the handwritten note. |
+| TC11: `computer-lab-angled.jpeg` + `computer-lab.mp3` | Which website should you visit in step three? | Brightspace. | Not run | Not run | Not run | Angled photo of the same note. Compare with TC10. |
+
+## Audio Test Procedure
+
+Use this procedure for TC01–TC03 and TC06–TC11.
+
+1. Open Look & Ask and clear the previous inputs.
+2. Upload the image and audio file listed for the test.
+3. Leave the typed question field empty and click **Ask**.
+4. Check whether **Question used (transcript)** matches the recorded question.
+5. Check whether **Text on the page (OCR)** reads the text needed for the question.
+6. Compare **Answer** with the expected answer and record the actual output in **Notes**.
+7. For TC10 and TC11, use the same audio file. Check whether OCR reads the third step and whether the answer identifies Brightspace in both photos.
+
+## Typed Question Procedure (TC04)
+
+1. Clear the previous inputs and upload `tcp-connection.png`.
+2. Leave the audio field empty.
+3. Enter the TC04 question and click **Ask**.
+4. Check the OCR and answer. The answer should say that computer A sends SYN to computer B in step one.
+
+## Missing Image Procedure (TC05)
+
+1. Clear both the image and audio fields.
+2. Type “What happens in step one?” and click **Ask**.
+3. Check that the app requests an image and does not generate an answer.
+
+## Initial TC01 Observation
+
+On November 24, 2026, the app returned the transcript “What does step 3 want me to measure?” and answered about measuring voltage across resistor R2. The OCR and image description also referred to a circuit lab. These outputs did not match the TCP image or question. The integrated TC01 result is pending.
