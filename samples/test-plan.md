@@ -20,9 +20,10 @@ when no image is provided.
 ## Current Coverage
 
 - Eight images and eight audio files.
-- Diagrams, tables, a graph, and straight and angled photos of the same handwritten note.
+- Diagrams, tables, and a graph.
+- Two photos of the same handwritten note: a straight photo in good light and an angled photo in dim light.
 - A typed question and a missing-image validation test.
-- A separate dim-light photo and audio examples with different accents or background noise are still pending.
+- Audio examples with different accents or background noise are still pending.
 
 ## Test Conditions
 
@@ -42,13 +43,13 @@ does not apply.
 | TC02: `tcp-connection.png` + `tcp-step2.mp3` | What does computer B send to computer A in step two? | B sends SYN and ACK to A. | Not run | Not run | Not run | Both flags must be identified. |
 | TC03: `tcp-termination.png` + `tcp-termination.mp3` | What does computer B send to computer A in step three? | B sends FIN to A. | Not run | Not run | Not run | Check the flag and direction. |
 | TC04: `tcp-connection.png`, typed question | What does computer A send to computer B in step one? | A sends SYN to B. | Not run | N/A | Not run | Leave audio empty. |
-| TC05: No image or audio, typed question | What happens in step one? | Request an image. | N/A | N/A | N/A | PASS on November 24, 2026. The app displayed “Upload a photo first.” No answer was generated. |
+| TC05: No image or audio, typed question | What happens in step one? | Request an image without generating an answer. | N/A | N/A | N/A | PASS on November 24, 2026. The app displayed “Upload a photo first.” No answer was generated. |
 | TC06: `computer-system.png` + `computer-system.mp3` | What connects the CPU to the memory? | A bus. | Not run | Not run | Not run | Check the connection between the CPU and memory. |
 | TC07: `ice-cream-table.png` + `ice-cream-table.mp3` | What are the ice cream sales at 25.1 degrees Celsius? | $614. | Not run | Not run | Not run | Check the correct table row. |
 | TC08: `ghg-table.png` + `ghg-table.mp3` | According to the table, what were Canada's greenhouse gas emissions in 1990? | 606 Mt CO₂ equivalent. | Not run | Not run | Not run | Check the year, value, and unit. |
 | TC09: `ghg-chart.png` + `ghg-chart.mp3` | What does the horizontal axis represent? | Year. | Not run | Not run | Not run | Check the horizontal axis label. |
-| TC10: `computer-lab-straight.jpeg` + `computer-lab.mp3` | Which website should you visit in step three? | Brightspace. | Not run | Not run | Not run | Straight photo of the handwritten note. |
-| TC11: `computer-lab-angled.jpeg` + `computer-lab.mp3` | Which website should you visit in step three? | Brightspace. | Not run | Not run | Not run | Angled photo of the same note. Compare with TC10. |
+| TC10: `computer-lab-straight.jpeg` + `computer-lab.mp3` | Which website should you visit in step three? | Brightspace. | Not run | Not run | Not run | Straight photo of the handwritten note in good light. |
+| TC11: `computer-lab-angled.jpeg` + `computer-lab.mp3` | Which website should you visit in step three? | Brightspace. | Not run | Not run | Not run | Angled photo of the same handwritten note taken in dim light. Compare with TC10. |
 
 ## Audio Test Procedure
 
@@ -60,7 +61,7 @@ Use this procedure for TC01–TC03 and TC06–TC11.
 4. Check whether **Question used (transcript)** matches the recorded question.
 5. Check whether **Text on the page (OCR)** reads the text needed for the question.
 6. Compare **Answer** with the expected answer and record the actual output in **Notes**.
-7. For TC10 and TC11, use the same audio file. Check whether OCR reads the third step and whether the answer identifies Brightspace in both photos.
+7. For TC10 and TC11, use the same audio file. Check whether OCR reads the third step and whether the answer identifies Brightspace in both photos. Treat any difference as an observation about the combined change in angle and lighting.
 
 ## Typed Question Procedure (TC04)
 
