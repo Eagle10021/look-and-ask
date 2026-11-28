@@ -19,6 +19,9 @@ cuda: false
 # Optional: tesseract.exe location on Windows
 # tesseract_cmd: 'C:\Program Files\Tesseract-OCR\tesseract.exe'
 
+# Optional: orchestrator timeout in seconds for each service call (default 180, covers model load)
+# timeout_s: 180
+
 # Optional: a different model server for llm_vision, e.g. llama.cpp or LM Studio
 # backend:
 #   base_url: http://127.0.0.1:8090/v1     # llama.cpp; LM Studio is :1234/v1

@@ -19,7 +19,20 @@ combines the results and returns the answer with timings.
 `/ask`, `/status` and `/health` are implemented. A typed (or corrected) question replaces the
 audio. Failures from a service become a 502 that names the service and URL.
 
-## What remains
+## Done (branch `Abdelmounaim-Aouf`)
+
+- **Partial failure rule.** OCR and the image description are two sources of page context. If one
+  fails, the answer is built from the other and `warnings` explains which one failed. `/ask` fails
+  only when both fail (502), when speech-to-text fails with no typed question (502), when the
+  recording has no words (422) or when `/answer` fails (502). Empty OCR text also adds a warning.
+- **Input checks.** Empty image → 400; no audio and no typed question → 400.
+- **Timeout.** 180 s by default, `timeout_s` in `config/config.yaml` overrides it.
+- **Timing log.** Every answer appends `{time, layout, timings_ms, warnings}` to `logs/timings.jsonl`
+  (not in Git).
+- **Tests.** `tests/test_orchestrator.py` (14 cases) fakes the other services with
+  `httpx.MockTransport`: `pip install -r requirements/dev.txt`, then `python -m pytest tests`.
+
+## What remains (from the original list)
 
 1. **Test against the real services** as M1, M2 and M3 finish theirs. Run the whole flow with the
    sample photo and recording and check every field of the response.
@@ -37,10 +50,10 @@ audio. Failures from a service become a 502 that names the service and URL.
 ```
 GET  /status
 POST /ask   multipart: image (file), audio (file, optional), question (text, optional)
-        ->  {"transcript", "ocr_text", "description", "answer", "timings_ms", "layout"}
+        ->  {"transcript", "ocr_text", "description", "answer", "timings_ms", "layout", "warnings"}
 ```
 
-Add fields if needed, but do not rename or remove existing ones without telling M4.
+`warnings` (list of strings, usually empty) was added for partial failures. Add fields if needed, but do not rename or remove existing ones without telling M4.
 
 ## Run and test
 
