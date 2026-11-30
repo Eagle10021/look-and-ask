@@ -17,24 +17,27 @@ into one prompt and returns the answer (text generation).
 | **Pillow** (optional) | Shrinks very large phone photos before sending, which speeds up `/describe`. |
 | **FastAPI** | The service wrapper (already written). |
 
-## Already in place
+## Done (branch `vision-llm`)
 
-`services/llm_vision/app.py` has both endpoints returning fixed text, and `build_prompt()` is
-written and shared with the real version. Search for `TODO(M1)`.
+- **`/describe`.** The photo is turned upright, shrunk to at most 1600 px and sent as a JPEG data
+  URL to `backend.vision_model`.
+- **`/answer`.** `build_prompt()` goes to `backend.model`. Replies are limited to a few sentences and
+  any `<think>` block is removed.
+- **Errors.** 400 for a file that is not an image or an empty question; 502 with a message when the
+  model server is down, times out, rejects the request or returns no text.
+- **API key.** `backend.api_key` in `config/config.yaml`, or `LOOKASK_API_KEY`, for servers that
+  need one.
+- **Prompt tuning.** Temperature 0. The description prompt asks only for what is visible, because an
+  open request to mention diagrams and tables made the model invent them.
+- **Tests.** `tests/test_llm_vision.py` fakes the model server: `python -m pytest tests`.
+- **Evaluation.** `python -m scripts.llm_eval` runs the sample images through OCR and both endpoints
+  and writes [docs/report/llm-eval.md](../../docs/report/llm-eval.md).
 
-## What to build
+## Known limits
 
-1. **`/describe`.** Send one `chat/completions` request to `cfg["backend"]["vision_model"]` with a
-   user message containing a short instruction ("Describe this image in one paragraph; mention
-   diagrams, tables and any labelled parts") and the image as an `image_url` data URL. Use the
-   upload's content type for the data URL. Return `{"description": text}`.
-2. **`/answer`.** Send `build_prompt(req)` as `messages` to `cfg["backend"]["model"]` and return
-   `{"answer": choices[0].message.content}`.
-3. **Prompt tuning.** Test with the real photos from `samples/`. Keep answers short and plain;
-   tell the model to say so when the page does not contain the answer, instead of guessing.
-4. **Failures.** If the model server is down, return a 502 with a clear message (the orchestrator
-   passes it to the page).
-5. **Keep the stub flag out of real responses.** Remove `"stub": True` once real output works.
+- `/answer` sees only text, so an answer is only as good as the OCR text and the description.
+- Questions about step numbers in diagrams can still be answered wrongly.
+- The prompts were tuned on the sample images, so new photos may score lower.
 
 ## Contract (other services depend on it)
 
@@ -47,10 +50,10 @@ GET  /health
 ## Run and test
 
 ```
-ollama serve                       # if it is not already running
+ollama serve                       # if it is not already running (Docker: start the container)
 ollama pull gemma3:4b
 ./run.sh                           # with run_here: [llm_vision] in config/config.yaml to run only this service
-curl -F image=@samples/<photo>.jpg http://127.0.0.1:8001/describe
+curl -F image=@samples/tcp-connection.png http://127.0.0.1:8001/describe
 curl -X POST http://127.0.0.1:8001/answer -H 'Content-Type: application/json' \
      -d '{"question":"What does step 3 want me to measure?","ocr_text":"...","description":"..."}'
 ```
