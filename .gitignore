@@ -6,3 +6,4 @@ installer/install.log
 *.log
 .gradio/
 ~$*.docx
+logs/

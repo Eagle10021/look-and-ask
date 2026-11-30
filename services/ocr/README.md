@@ -15,9 +15,26 @@ context, so accuracy on real phone photos matters more than speed.
 
 The OCR service runs on the APU laptop in both multi-laptop layouts, so it must work on CPU only.
 
-## Already in place
+## Done (branch `Abdelmounaim-Aouf`)
 
-`services/ocr/app.py` returns fixed text. The comment next to `TODO(M3)` shows the Tesseract call.
+Real Tesseract OCR, tested on the 8 sample images from PR #3 (`python -m scripts.ocr_eval <samples dir>`
+writes `docs/report/ocr-eval.md`).
+
+| Decision | Why (from the evaluation) |
+|---|---|
+| **`--psm 11`** (sparse text) by default | Most key words found (11/13). Slides, diagrams and tables are scattered labels, not paragraphs; psm 6 found only 6-7/13. A `psm` form field allows 3, 4, 6 or 11 for experiments. |
+| Grayscale + `autocontrast`, rotation from EXIF | Same score as raw on clean screenshots, and safer for phone photos. |
+| **No upscaling** of small images | Upscaling the small screenshots (e.g. `ice-cream-table.png`, 427 px wide) lost "25.1" and "614"; only photos over 4000 px are shrunk. |
+| Noise-line filter (`is_noise`) | Handwritten/dim photos produce many garbage lines ("| =S", "ae"); they are dropped so the LLM gets cleaner context. |
+| Transparent PNGs flattened onto white | Otherwise transparent backgrounds become black. |
+
+Known limits (for the report): handwriting (TC10/TC11) is only partly read: "Brightspace" is found,
+most other words are not; and `computer-system.png` labels say "Processor", not "CPU"/"memory", so
+TC06 relies on the vision description. EasyOCR was not tried; Tesseract is fast enough on the APU
+(~150-250 ms per image).
+
+Errors: not an image or empty upload → 400; Tesseract missing → 503 with an install hint;
+`/health` reports the Tesseract version (`ok: false` if missing). Tests: `python -m pytest tests`.
 
 ## What to build
 
