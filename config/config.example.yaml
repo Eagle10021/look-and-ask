@@ -25,4 +25,6 @@ cuda: false
 # Optional: a different model server for llm_vision, e.g. llama.cpp or LM Studio
 # backend:
 #   base_url: http://127.0.0.1:8090/v1     # llama.cpp; LM Studio is :1234/v1
-#   model: qwen3:8b
+#   model: qwen3.6-35b                     # a model name the server knows
+#   vision_model: qwen3.6-35b              # must accept images
+#   api_key: ""                            # only if the server needs one (or set LOOKASK_API_KEY)
