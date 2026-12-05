@@ -17,6 +17,33 @@ for the three-laptop demo.
 | **FastAPI** | The service wrapper (already written). |
 | Audacity or a phone voice recorder | Records short test questions to try different accents, distances and background noise. |
 
+### Done (branch `stt`)
+
+Real speech-to-text with faster-whisper, tested on the 8 sample recordings
+(`python -m scripts.stt_eval` writes [docs/report/stt-eval.md](../../docs/report/stt-eval.md);
+tests in `tests/test_stt.py`). Times below are from an RTX 4050 laptop and its i5-13450HX CPU.
+
+| Decision | Why (from the evaluation) |
+|---|---|
+| **`small`** model by default (`stt_model` in `config/config.yaml` to change) | Every size is word-perfect on the clean samples, so harder audio decides. With another voice talking underneath at 5 dB, `small` keeps 16/17 key phrases; `tiny` 11/17, `base` 15/17. `medium` is only slightly better (17/17) but about twice as slow on the GPU (0.35 s vs 0.17 s per question) and almost three times as slow on the CPU (3.9 s vs 1.5 s). |
+| GPU `float16`, CPU `int8` fallback | `small` takes 0.17 s per question on the GPU and 1.5 s on the CPU, same transcripts. `cuda: false` works without an NVIDIA card. |
+| Course-term prompt (`INITIAL_PROMPT`) | Never worse on clean audio; on the hardest audio it keeps more key phrases (10/17 vs 7/17 with equally loud background speech). |
+| Voice filter (`vad_filter=True`) | Silence, noise and a steady tone return `""` instead of invented words, and the orchestrator then asks to record again. |
+| `language="en"` | Short clips can be mistaken for another language; the course is in English. |
+| Model loaded and warmed up at startup | The first question is as fast as the rest; `/health` answers while the model loads. |
+| PyAV pinned to 18.1.1 (`requirements/stt.txt`) | faster-whisper 1.2.1 cannot decode any audio with PyAV 19. |
+
+Known limits (for the report): the 8 samples were made with ElevenLabs text-to-speech, so they are
+cleaner than a real microphone in a lab. With background speech, Whisper mixes in words from the
+other voice, and one wrong word can change the question ("computer A send to computer **A**",
+"step **three**" for "step two"). The web UI's **Transcribe** button lets the user check and fix the
+question before asking. Not tested: real voices, accents and distance from the microphone. To add
+some, put a recording and a `.txt` file with the same name holding the question into `samples/` and
+run the evaluation again.
+
+Errors: empty upload, not audio, or over 120 s → 400; model cannot run (for example CUDA missing) →
+503 with a hint. Tests: `python -m pytest tests`.
+
 ### What to build
 
 1. **Load the model once** when the service starts, not on every request. Loading takes seconds.
