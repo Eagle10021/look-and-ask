@@ -118,21 +118,25 @@ def read_audio(data: bytes) -> np.ndarray:
         raise BadAudio("The upload is not a readable audio file.") from e
 
 
+def transcribe_audio(model: WhisperModel, samples: np.ndarray,
+                     initial_prompt: str | None = INITIAL_PROMPT) -> str:
+    """The service's Whisper settings; scripts/stt_eval.py calls this with other model sizes."""
+    segments, _ = model.transcribe(
+        samples,
+        language="en",           # a fixed language avoids wrong-language guesses on short clips
+        vad_filter=True,         # skip silence and background noise
+        initial_prompt=initial_prompt,
+        condition_on_previous_text=False,
+    )
+    return " ".join(s.text.strip() for s in segments).strip()
+
+
 def run_stt(data: bytes) -> dict:
     samples = read_audio(data)
     duration = len(samples) / SAMPLE_RATE
     if duration > MAX_SECONDS:
         raise BadAudio(f"The recording is {duration:.0f} s long; ask a question under {MAX_SECONDS} s.")
-    text = ""
-    if len(samples):
-        segments, _ = get_model().transcribe(
-            samples,
-            language="en",           # a fixed language avoids wrong-language guesses on short clips
-            vad_filter=True,         # skip silence and background noise
-            initial_prompt=INITIAL_PROMPT,
-            condition_on_previous_text=False,
-        )
-        text = " ".join(s.text.strip() for s in segments).strip()
+    text = transcribe_audio(get_model(), samples) if len(samples) else ""
     return {"text": text, "duration_s": round(duration, 2)}
 
 
