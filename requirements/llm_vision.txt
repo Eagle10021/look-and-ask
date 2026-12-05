@@ -1,1 +1,2 @@
 # Talks to the model server (Ollama, llama.cpp or LM Studio) over HTTP; nothing beyond base.txt
+Pillow==13.0.0

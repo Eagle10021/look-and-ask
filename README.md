@@ -17,17 +17,17 @@ recognition (OCR), text generation (LLM), image recognition (vision model) and v
 
 ## Status
 
-Only the scaffolding exists so far. Every service is a **stub** that returns fixed output, and no
-real model has been wired in yet. The checklist follows the work plan in the proposal; tick a box
+OCR, the web UI and the LLM and vision service are real; speech-to-text is still a **stub** that
+returns fixed output. The checklist follows the work plan in the proposal; tick a box
 in the pull request that finishes the item.
 
 | Done | Item | Weeks | Owner | Branch |
 |---|---|---|---|---|
 | [x] | Repo, branches, folder structure, config files, Windows setup page | 10 | M1 | `main` |
 | [x] | Proposal drafted (`docs/proposal`) | 10-11 | M1, M3, M4 | `documentation` |
-| [ ] | LLM and vision service: call the model server for `/describe` and `/answer` | 11-12 | M1 | `vision-llm` |
+| [x] | LLM and vision service: call the model server for `/describe` and `/answer` | 11-12 | M1 | `vision-llm` |
 | [ ] | Speech-to-text service: faster-whisper for `/transcribe` | 11-12 | M2 | `stt` |
-| [ ] | OCR service: real text recognition for `/ocr` | 11-12 | M3 | `ocr` |
+| [x] | OCR service: real text recognition for `/ocr` | 11-12 | M3 | `Abdelmounaim-Aouf` |
 | [ ] | Orchestrator: run OCR, vision and speech in parallel, then ask the LLM | 11-12 | M3 | `orchestrator` |
 | [x] | Web UI: Gradio page and editable transcript | 11-12 | M4 | `Syed-Razi` |
 | [ ] | Test samples (photos, audio clips) and test plan in `samples/` | 11 | M5 | `yasaryalcin314` |
