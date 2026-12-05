@@ -31,16 +31,26 @@ when no image is provided and when a recorded question has background noise.
 
 ## Test Conditions
 
-Run the integrated tests when the OCR, vision, speech-to-text, and text
-generation services are connected and processing actual inputs. TC05
-can be run as soon as the web interface is available.
+Run the integrated audio tests when the OCR, vision, speech-to-text,
+and text generation services are connected and processing actual inputs.
+
+TC04 uses a typed question and does not require speech-to-text.
+TC05 can be run as soon as the web interface is available.
+
+Start the model server and the application before testing. During the
+December 5 test, Ollama was started with `ollama serve` and Look & Ask
+with `.\run.ps1` in separate terminals. Both terminals remained open.
 
 Different wording is acceptable if the answer has the same meaning.
 Use `Not run` for pending integrated checks and `N/A` when a check
 does not apply.
 
 For completed checks, enter `Pass` or `Fail` and record the actual
-transcript, answer, test date, and any error in Notes.
+transcript or typed question, answer, test date, and any error in Notes.
+
+An OCR pass means the text needed to answer the test question was read
+correctly. Record other OCR errors separately.
+
 Do not mark a test as passed based only on the service status or
 successful audio playback.
 
@@ -51,7 +61,7 @@ successful audio playback.
 | TC01: `tcp-connection.png` + `tcp-connection.mp3` | What does computer A send to computer B in step three? | A sends ACK to B. | Not run | Not run | Not run | Initial run returned unrelated circuit-lab output. Integrated retest pending. |
 | TC02: `tcp-connection.png` + `tcp-step2.mp3` | What does computer B send to computer A in step two? | B sends SYN and ACK to A. | Not run | Not run | Not run | Both flags must be identified. |
 | TC03: `tcp-termination.png` + `tcp-termination.mp3` | What does computer B send to computer A in step three? | B sends FIN to A. | Not run | Not run | Not run | Check the flag and direction. |
-| TC04: `tcp-connection.png`, typed question | What does computer A send to computer B in step one? | A sends SYN to B. | Not run | N/A | Not run | Leave audio empty. |
+| TC04: `tcp-connection.png`, typed question | What does computer A send to computer B in step one? | A sends SYN to B. | Pass | N/A | Pass | PASS on December 5, 2026. Typed question accepted without audio. The answer correctly identified SYN but included an extra “(O)” from the OCR output. Total time: 80.596 seconds. See the detailed TC04 result below. |
 | TC05: No image or audio, typed question | What happens in step one? | Request an image without generating an answer. | N/A | N/A | N/A | PASS on November 24, 2026. The app displayed “Upload a photo first.” No answer was generated. |
 | TC06: `computer-system.png` + `computer-system.mp3` | What connects the CPU to the memory? | A bus. | Not run | Not run | Not run | Check the connection between the CPU and memory. |
 | TC07: `ice-cream-table.png` + `ice-cream-table.mp3` | What are the ice cream sales at 25.1 degrees Celsius? | $614. | Not run | Not run | Not run | Check the correct table row. |
@@ -100,14 +110,69 @@ This comparison does not measure noise effects under controlled conditions.
 
 1. Clear the previous inputs and upload `tcp-connection.png`.
 2. Leave the audio field empty.
-3. Enter the TC04 question and click **Ask**.
-4. Check the OCR and answer. The answer should say that computer A sends SYN to computer B in step one.
+3. Enter: “What does computer A send to computer B in step one?”
+4. Click **Ask**.
+5. Check the OCR and answer. The answer should say that computer A sends SYN to computer B in step one.
 
 ## Missing Image Procedure (TC05)
 
 1. Clear both the image and audio fields.
 2. Type “What happens in step one?” and click **Ask**.
 3. Check that the app requests an image and does not generate an answer.
+
+## TC04 Actual Result
+
+Date: December 5, 2026  
+Layout: Single device  
+Image: `tcp-connection.png`  
+Audio: None
+
+### Question Used
+
+What does computer A send to computer B in step one?
+
+### Actual Answer
+
+“According to the page, in step one, computer A sends a SYN (O)
+message with SEQ=100 and CTL=SYN.”
+
+### Observations
+
+- The application accepted the typed question without audio.
+- The displayed question matched the typed question.
+- The answer correctly identified SYN as the message sent by computer A.
+- OCR captured the required SYN text but misread some numbers and symbols.
+- The answer repeated the extra “(O)” found in the OCR output.
+- Speech-to-text was not used in this test.
+
+### Displayed Timings
+
+| Stage | Time |
+| --- | --- |
+| OCR | 272 ms |
+| Vision | 79,610 ms |
+| LLM answer generation | 656 ms |
+| Total | 80,596 ms |
+
+The Ollama log reported that model startup took 30.68 seconds.
+This was a request that included model loading, so the total time
+should not be treated as a typical response time for an already-loaded model.
+
+### Initial Error and Retest
+
+The earlier attempt returned HTTP 502 from the LLM and vision service.
+A direct request to the Ollama endpoint also failed to connect.
+
+After starting Ollama with `ollama serve`, the test was repeated
+and produced the answer above.
+
+### Result
+
+PASS for the defined TC04 criteria: the application accepted a typed
+question without audio and correctly identified SYN.
+
+The extra “(O)” and other OCR symbol errors remain recorded as
+output-quality issues.
 
 ## Audio Upload and Playback Check
 
