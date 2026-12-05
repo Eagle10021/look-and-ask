@@ -15,9 +15,9 @@ when no image is provided and when a recorded question has background noise.
 - `computer-system.png` and `ice-cream-table.png`: Source details pending.
 - `ghg-table.png` and `ghg-chart.png`: Yasar Yalcin, *Reducing Greenhouse Gas Emissions in Canada: A Polynomial Model Forecast*, PDF pages 2 and 3, respectively. The report credits Environment and Climate Change Canada for the emissions data.
 - `computer-lab-straight.jpeg` and `computer-lab-angled.jpeg`: Original handwritten note and photos by Yasar Yalcin.
-- Eight `.mp3` audio questions: AI-generated using ElevenLabs, Roger voice.
-- `computer-lab-own-voice.m4a`: Recorded by Yasar Yalcin on an iPhone in a quiet environment, using his natural accent.
-- `computer-lab-noisy.m4a`: Recorded by Yasar Yalcin on an iPhone with background noise, using the same question.
+- Eight original MP3 audio questions: AI-generated using ElevenLabs, Roger voice.
+- `computer-lab-own-voice.mp3`: Recorded by Yasar Yalcin on an iPhone in a quiet environment, using his natural accent, and converted to MP3.
+- `computer-lab-noisy.mp3`: Recorded by Yasar Yalcin on an iPhone with background noise, using the same question, and converted to MP3.
 
 ## Current Coverage
 
@@ -41,7 +41,8 @@ does not apply.
 
 For completed checks, enter `Pass` or `Fail` and record the actual
 transcript, answer, test date, and any error in Notes.
-Do not mark a test as passed based only on the service status.
+Do not mark a test as passed based only on the service status or
+successful audio playback.
 
 ## Test Summary
 
@@ -58,8 +59,8 @@ Do not mark a test as passed based only on the service status.
 | TC09: `ghg-chart.png` + `ghg-chart.mp3` | What does the horizontal axis represent? | Year. | Not run | Not run | Not run | Check the horizontal axis label. |
 | TC10: `computer-lab-straight.jpeg` + `computer-lab.mp3` | Which website should you visit in step three? | Brightspace. | Not run | Not run | Not run | Straight photo of the handwritten note in good light. |
 | TC11: `computer-lab-angled.jpeg` + `computer-lab.mp3` | Which website should you visit in step three? | Brightspace. | Not run | Not run | Not run | Angled photo of the same handwritten note taken in dim light. Compare with TC10. |
-| TC12: `computer-lab-straight.jpeg` + `computer-lab-own-voice.m4a` | Which website should you visit in step three? | Brightspace. | Not run | Not run | Not run | Human voice recorded in a quiet environment with the speaker's natural accent. |
-| TC13: `computer-lab-straight.jpeg` + `computer-lab-noisy.m4a` | Which website should you visit in step three? | Brightspace. | Not run | Not run | Not run | Same speaker, question, and image as TC12, with background noise in a separate recording. Compare the transcript and answer with TC12. |
+| TC12: `computer-lab-straight.jpeg` + `computer-lab-own-voice.mp3` | Which website should you visit in step three? | Brightspace. | Not run | Not run | Not run | Human voice recorded in a quiet environment with the speaker's natural accent. Audio upload and playback checked on December 5, 2026. Integrated test pending. |
+| TC13: `computer-lab-straight.jpeg` + `computer-lab-noisy.mp3` | Which website should you visit in step three? | Brightspace. | Not run | Not run | Not run | Same speaker, question, and image as TC12, with background noise in a separate recording. Audio upload and playback checked on December 5, 2026. Integrated test pending. |
 
 ## Audio Test Procedure
 
@@ -84,9 +85,9 @@ Use this procedure for TC01–TC03 and TC06–TC13.
 ## Voice and Background Noise Comparison (TC12 and TC13)
 
 1. Use `computer-lab-straight.jpeg` for both tests.
-2. Run TC12 with `computer-lab-own-voice.m4a`.
+2. Run TC12 with `computer-lab-own-voice.mp3`.
 3. Record the transcript and answer before clearing the inputs.
-4. Run TC13 with `computer-lab-noisy.m4a`.
+4. Run TC13 with `computer-lab-noisy.mp3`.
 5. Check whether both transcripts preserve the meaning of the question.
 6. Check whether both answers identify Brightspace.
 7. Record missing or incorrect words and any difference in the answers.
@@ -107,6 +108,16 @@ This comparison does not measure noise effects under controlled conditions.
 1. Clear both the image and audio fields.
 2. Type “What happens in step one?” and click **Ask**.
 3. Check that the app requests an image and does not generate an answer.
+
+## Audio Upload and Playback Check
+
+On December 5, 2026, both `computer-lab-own-voice.mp3` and
+`computer-lab-noisy.mp3` were uploaded and played successfully in
+the Look & Ask web interface.
+
+This confirms audio upload and playback only. It does not confirm
+correct transcription or answer generation. TC12 and TC13 remain
+pending for integrated testing.
 
 ## Initial TC01 Observation
 
