@@ -16,6 +16,9 @@ hosts:
 # Optional: run Whisper on an NVIDIA GPU (installs requirements/stt-cuda.txt)
 cuda: false
 
+# Optional: Whisper model size for speech-to-text: tiny | base | small | medium (default small)
+# stt_model: small
+
 # Optional: tesseract.exe location on Windows
 # tesseract_cmd: 'C:\Program Files\Tesseract-OCR\tesseract.exe'
 
