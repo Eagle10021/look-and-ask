@@ -61,7 +61,7 @@ successful audio playback.
 | TC01: `tcp-connection.png` + `tcp-connection.mp3` | What does computer A send to computer B in step three? | A sends ACK to B. | Not run | Not run | Not run | Initial run returned unrelated circuit-lab output. Integrated retest pending. |
 | TC02: `tcp-connection.png` + `tcp-step2.mp3` | What does computer B send to computer A in step two? | B sends SYN and ACK to A. | Not run | Not run | Not run | Both flags must be identified. |
 | TC03: `tcp-termination.png` + `tcp-termination.mp3` | What does computer B send to computer A in step three? | B sends FIN to A. | Not run | Not run | Not run | Check the flag and direction. |
-| TC04: `tcp-connection.png`, typed question | What does computer A send to computer B in step one? | A sends SYN to B. | Pass | N/A | Pass | PASS on December 5, 2026. Typed question accepted without audio. The answer correctly identified SYN but included an extra “(O)” from the OCR output. Total time: 80.596 seconds. See the detailed TC04 result below. |
+| TC04: `tcp-connection.png`, typed question | What does computer A send to computer B in step one? | A sends SYN to B. | Pass | N/A | Pass | PASS on December 5, 2026. Typed question accepted without audio. The answer correctly identified SYN but included an extra “(O)” from the OCR output. Initial successful run: 80.596 seconds. Two repeats: 4.150 and 4.833 seconds. See detailed results below. |
 | TC05: No image or audio, typed question | What happens in step one? | Request an image without generating an answer. | N/A | N/A | N/A | PASS on November 24, 2026. The app displayed “Upload a photo first.” No answer was generated. |
 | TC06: `computer-system.png` + `computer-system.mp3` | What connects the CPU to the memory? | A bus. | Not run | Not run | Not run | Check the connection between the CPU and memory. |
 | TC07: `ice-cream-table.png` + `ice-cream-table.mp3` | What are the ice cream sales at 25.1 degrees Celsius? | $614. | Not run | Not run | Not run | Check the correct table row. |
@@ -173,6 +173,30 @@ question without audio and correctly identified SYN.
 
 The extra “(O)” and other OCR symbol errors remain recorded as
 output-quality issues.
+
+## TC04 Repeat Measurements
+
+On December 5, 2026, TC04 was repeated twice using the same image
+and typed question, with no audio.
+
+| Run | OCR | Vision | LLM | Total |
+| --- | --- | --- | --- | --- |
+| Repeat 1 | 319 ms | 2,590 ms | 1,158 ms | 4,150 ms |
+| Repeat 2 | 304 ms | 3,581 ms | 837 ms | 4,833 ms |
+
+Both repeats returned:
+
+“According to the image, computer A sends a SYN (O) message to
+computer B in step one.”
+
+Both met the expected-answer criterion by identifying SYN.
+The extra “(O)” remained an output-quality issue.
+
+The average total time of these two repeats was approximately
+4.492 seconds. These measurements apply only to this repeated image
+and question; they do not establish average performance across all
+test cases. The earlier request that included model loading took
+80.596 seconds.
 
 ## Audio Upload and Playback Check
 
