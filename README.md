@@ -32,7 +32,7 @@ in the pull request that finishes the item.
 | [x] | Web UI: Gradio page and editable transcript | 11-12 | M4 | `Syed-Razi` |
 | [x] | Test samples (photos, audio clips) and test plan in `samples/` | 11 | M5 | `yasaryalcin314` |
 | [x] | Three-laptop network setup and timing tests | 12 | M2 | `sabit` |
-| [ ] | Integration testing and fixes | 12 | M1 | `main` |
+| [x] | Integration testing and fixes | 12 | M1 | `main` |
 | [ ] | Voice generation with Piper (stretch) | 12 | M5 | `yasaryalcin314` |
 | [ ] | Final report (`docs/report`) | 12-13 | M4 | `documentation` |
 | [ ] | Presentation slides, demo script and video (`docs/presentation`) | 12-13 | M5 | `documentation` |
