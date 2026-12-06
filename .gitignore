@@ -7,3 +7,6 @@ installer/install.log
 .gradio/
 ~$*.docx
 logs/
+/.piper-backup/
+/models/piper/
+/piper-smoke.wav
