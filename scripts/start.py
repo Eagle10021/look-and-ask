@@ -77,6 +77,17 @@ def check_model_server(cfg: dict) -> None:
         print(f"WARNING: the model server lacks: {', '.join(missing)}")
 
 
+def ensure_piper_voice() -> None:
+    """Downloads the Piper voice for Read answer aloud on first run (about 60 MB)."""
+    voice = config.ROOT / "models" / "piper" / "en_US-lessac-medium.onnx"
+    if voice.is_file():
+        return
+    print("Downloading the Piper voice (first run only)...", flush=True)
+    if subprocess.call([sys.executable, "-m", "piper.download_voices", "--data-dir",
+                        str(voice.parent), voice.stem]) != 0:
+        print("WARNING: Piper voice download failed; Read answer aloud will show setup steps.")
+
+
 def open_page_when_ready(cfg: dict) -> None:
     url = config.url_of(cfg, "webui")
     for _ in range(120):
@@ -105,6 +116,8 @@ def main() -> None:
         write_config(mode, device, "--cuda" in flags)
     cfg = config.load()
     check_model_server(cfg)
+    if "webui" in config.local_services(cfg):
+        ensure_piper_voice()
     if "webui" in config.local_services(cfg) and "--no-browser" not in flags:
         threading.Thread(target=open_page_when_ready, args=(cfg,), daemon=True).start()
     launch.run(cfg)
