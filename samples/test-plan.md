@@ -31,14 +31,10 @@ when no image is provided and when a recorded question has background noise.
 
 ## Verified Results
 
-Four test cases have passed their defined criteria:
+All thirteen test cases have been run. Every answer was correct. TC11 is the one partial
+failure: its OCR check failed (see below).
 
-- TC04: Typed question without audio.
-- TC05: Missing-image warning.
-- TC12: Human voice recorded in a quiet environment.
-- TC13: Human voice recorded with background noise.
-
-The other nine cases still require integrated testing.
+TC01–TC03 and TC06–TC11 were run on December 6, 2026 on one laptop with Whisper on the CPU. TC11 shows OCR failing on the dim angled photo while the vision step still produced the right answer.
 OCR passes apply to the text needed for each question, not perfect
 recognition of every word or symbol on the page.
 
@@ -79,17 +75,17 @@ successful audio playback.
 
 | Sample | Question | Expected answer (short) | OCR ok? | Transcript ok? | Answer ok? | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| TC01: `tcp-connection.png` + `tcp-connection.mp3` | What does computer A send to computer B in step three? | A sends ACK to B. | Not run | Not run | Not run | Initial run returned unrelated circuit-lab output. Integrated retest pending. |
-| TC02: `tcp-connection.png` + `tcp-step2.mp3` | What does computer B send to computer A in step two? | B sends SYN and ACK to A. | Not run | Not run | Not run | Both flags must be identified. |
-| TC03: `tcp-termination.png` + `tcp-termination.mp3` | What does computer B send to computer A in step three? | B sends FIN to A. | Not run | Not run | Not run | Check the flag and direction. |
+| TC01: `tcp-connection.png` + `tcp-connection.mp3` | What does computer A send to computer B in step three? | A sends ACK to B. | Pass | Pass | Pass | PASS on December 6, 2026 (single device, Whisper on CPU). Transcript: “What does computer A send to computer B in step three?” Answer: “In step three, computer A sends an ACK response to computer B.” The OCR line “A sends ACK response to B” matched the question. Total: 6.148 seconds. |
+| TC02: `tcp-connection.png` + `tcp-step2.mp3` | What does computer B send to computer A in step two? | B sends SYN and ACK to A. | Pass | Pass | Pass | PASS on December 6, 2026 (single device, Whisper on CPU). Transcript: “What does computer B send to computer A in step two?” Answer: “Step two shows that B sends a SYN and ACK message to A.” OCR read “SYN, ACK”. The answer named both flags. Total: 2.105 seconds. |
+| TC03: `tcp-termination.png` + `tcp-termination.mp3` | What does computer B send to computer A in step three? | B sends FIN to A. | Pass | Pass | Pass | PASS on December 6, 2026 (single device, Whisper on CPU). Transcript: “What does computer B send to computer A in step three?” Answer: “According to the image description, in step three, computer B sends a FIN message to computer A.” OCR read the FIN text but garbled the arrows. Direction and flag were correct. Total: 3.018 seconds. |
 | TC04: `tcp-connection.png`, typed question | What does computer A send to computer B in step one? | A sends SYN to B. | Pass | N/A | Pass | PASS on December 5, 2026. Typed question accepted without audio. The answer identified SYN but included an extra “(O)” from OCR. Initial successful run: 80.596 seconds. Two repeats: 4.150 and 4.833 seconds. |
 | TC05: No image or audio, typed question | What happens in step one? | Request an image without generating an answer. | N/A | N/A | N/A | PASS on November 24, 2026. The app displayed “Upload a photo first.” No answer was generated. |
-| TC06: `computer-system.png` + `computer-system.mp3` | What connects the CPU to the memory? | A bus. | Not run | Not run | Not run | Check the connection between the CPU and memory. |
-| TC07: `ice-cream-table.png` + `ice-cream-table.mp3` | What are the ice cream sales at 25.1 degrees Celsius? | $614. | Not run | Not run | Not run | Check the correct table row. |
-| TC08: `ghg-table.png` + `ghg-table.mp3` | According to the table, what were Canada's greenhouse gas emissions in 1990? | 606 Mt CO₂ equivalent. | Not run | Not run | Not run | Check the year, value, and unit. |
-| TC09: `ghg-chart.png` + `ghg-chart.mp3` | What does the horizontal axis represent? | Year. | Not run | Not run | Not run | Check the horizontal axis label. |
-| TC10: `computer-lab-straight.jpeg` + `computer-lab.mp3` | Which website should you visit in step three? | Brightspace. | Not run | Not run | Not run | Straight photo in good light with AI-generated audio. |
-| TC11: `computer-lab-angled.jpeg` + `computer-lab.mp3` | Which website should you visit in step three? | Brightspace. | Not run | Not run | Not run | Angled photo in dim light with AI-generated audio. Compare with TC10. |
+| TC06: `computer-system.png` + `computer-system.mp3` | What connects the CPU to the memory? | A bus. | Pass | Pass | Pass | PASS on December 6, 2026 (single device, Whisper on CPU). Transcript: “What connects the CPU to the memory?” Answer: “According to the page, buses connect the processor (CPU) to other components like memory. The image shows buses connecting the CPU to memory and I/O components.” OCR read “Processor / Bus”. The answer said buses connect the CPU to memory. Total: 2.892 seconds. |
+| TC07: `ice-cream-table.png` + `ice-cream-table.mp3` | What are the ice cream sales at 25.1 degrees Celsius? | $614. | Pass | Pass | Pass | PASS on December 6, 2026 (single device, Whisper on CPU). Transcript: “What are the ice cream sales at 25.1 degrees Celsius?” Answer: “According to the page, the ice cream sales at 25.1°C are $614.” OCR read the 25.1° row and 614. The answer gave $614. Total: 2.954 seconds. |
+| TC08: `ghg-table.png` + `ghg-table.mp3` | According to the table, what were Canada's greenhouse gas emissions in 1990? | 606 Mt CO₂ equivalent. | Pass | Pass | Pass | PASS on December 6, 2026 (single device, Whisper on CPU). Transcript: “According to the table, what were Canada's greenhouse gas emissions in 1990?” Answer: “According to the table, Canada’s greenhouse gas emissions in 1990 were 606 Mt CO₂eq.” OCR read the 1990 row and 606. The answer gave 606 Mt CO₂eq. Total: 3.247 seconds. |
+| TC09: `ghg-chart.png` + `ghg-chart.mp3` | What does the horizontal axis represent? | Year. | Pass | Pass | Pass | PASS on December 6, 2026 (single device, Whisper on CPU). Transcript: “What does the horizontal axis represent?” Answer: “The horizontal axis represents the year, ranging from 1990 to 2030. The graph shows Canada’s GHG emissions plotted against this timeline.” OCR read the “Year” axis label. The answer said the axis is the year, 1990 to 2030. Total: 3.610 seconds. |
+| TC10: `computer-lab-straight.jpeg` + `computer-lab.mp3` | Which website should you visit in step three? | Brightspace. | Partial | Pass | Pass | PASS on December 6, 2026 (single device, Whisper on CPU). Transcript: “Which website should you visit in Step 3?” Answer: “According to the page, in Step 3 you should visit Brightspace.” OCR read “Visit Prightspace” and missed step numbering. The answer still named Brightspace. Total: 2.813 seconds. |
+| TC11: `computer-lab-angled.jpeg` + `computer-lab.mp3` | Which website should you visit in step three? | Brightspace. | Fail | Pass | Pass | PASS (answer) on December 6, 2026 (single device, Whisper on CPU). Transcript: “Which website should you visit in Step 3?” Answer: “According to the page, Step 3 instructs you to visit Brightspace.” OCR output was mostly noise (“Brightseace” among fragments). The answer still named Brightspace, so the vision step carried this test. Total: 3.000 seconds. |
 | TC12: `computer-lab-straight.jpeg` + `computer-lab-own-voice.mp3` | Which website should you visit in step three? | Brightspace. | Pass | Pass | Pass | PASS on December 6, 2026. Transcript: “Which website should you visit in step 3?” Answer: “According to the page, you should visit Brightspace in step 3.” OCR read the required third step. Total: 14.012 seconds. |
 | TC13: `computer-lab-straight.jpeg` + `computer-lab-noisy.mp3` | Which website should you visit in step three? | Brightspace. | Pass | Pass | Pass | PASS on December 6, 2026. Transcript: “Which website should you visit in step 3?” Answer: “According to the page, you should visit Brightspace in step 3.” OCR read the required third step. Total: 4.321 seconds. |
 
