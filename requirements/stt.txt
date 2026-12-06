@@ -1,1 +1,4 @@
 faster-whisper==1.2.1
+# faster-whisper 1.2.1 calls av.open(..., metadata_errors=...), which PyAV 19 removed: every
+# audio file then fails to decode. 18.1.1 is the newest PyAV that works.
+av==18.1.1

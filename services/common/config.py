@@ -42,6 +42,7 @@ def load() -> dict:
     cfg["run_here"] = local.get("run_here")
     cfg["backend"].update(local.get("backend") or {})
     cfg["cuda"] = bool(local.get("cuda", False))
+    cfg["stt_model"] = local.get("stt_model")
     cfg["tesseract_cmd"] = local.get("tesseract_cmd")
     cfg["timeout_s"] = local.get("timeout_s")
     return cfg
