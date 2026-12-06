@@ -12,7 +12,8 @@ when no image is provided and when a recorded question has background noise.
 
 - `tcp-connection.png`: Cisco, Module 14: Transport Layer, page 28.
 - `tcp-termination.png`: Cisco, Module 14: Transport Layer, page 29.
-- `computer-system.png` and `ice-cream-table.png`: Source details pending.
+- `computer-system.png`: Supplied computer-system diagram. Original creator and source could not be verified.
+- `ice-cream-table.png`: Matches the Ice Cream Sales vs Temperature table in Math Is Fun, Scatter (XY) Plots: https://www.mathsisfun.com/data/scatter-xy-plots.html (accessed December 6, 2026). The original download location was not recorded.
 - `ghg-table.png` and `ghg-chart.png`: Yasar Yalcin, *Reducing Greenhouse Gas Emissions in Canada: A Polynomial Model Forecast*, PDF pages 2 and 3, respectively. The report credits Environment and Climate Change Canada for the emissions data.
 - `computer-lab-straight.jpeg` and `computer-lab-angled.jpeg`: Original handwritten note and photos by Yasar Yalcin.
 - Eight original MP3 audio questions: AI-generated using ElevenLabs, Roger voice.
@@ -329,3 +330,42 @@ question. The cause of the earlier OCR and image-description mismatch
 was not established.
 
 The integrated TC01 retest is pending.
+## Second Run: Windows, CUDA (Yasar, December 6, 2026)
+
+Yasar repeated the cases on a Windows laptop (single device, Gemma 3 4B through Ollama, Tesseract,
+faster-whisper small on CUDA with float16). All answers matched the first run. Displayed timings
+in milliseconds; the total is not the sum of the stages because they overlap.
+
+| Test | OCR | STT | Vision | LLM | Total |
+| --- | --- | --- | --- | --- | --- |
+| TC01 | 487 | 1622 | 8941 | 1473 | 11344 |
+| TC02 | 457 | 1270 | 9201 | 1403 | 11580 |
+| TC03 | 435 | 2216 | 2649 | 1462 | 4899 |
+| TC06 | 434 | 1915 | 3230 | 1662 | 5890 |
+| TC07 | 390 | 908 | 8797 | 1300 | 10915 |
+| TC08 | 644 | 2769 | 3791 | 1600 | 6348 |
+| TC09 | 441 | 1769 | 3524 | 1451 | 5845 |
+| TC10 | 683 | 1430 | 8249 | 1113 | 10150 |
+| TC11 | 929 | 1878 | 2330 | 1504 | 4787 |
+| TC12 | 1070 | 1230 | 11616 | 1158 | 14012 |
+| TC13 | 799 | 1717 | 1788 | 1649 | 4321 |
+
+Single runs; request order, model readiness and load affect these numbers.
+
+## Output-Quality Limitations
+
+- TCP OCR misreads circled numbers and symbols. TC04 repeats an extra "(O)".
+- TC03's image description repeats the final ACK.
+- TC06 answers more broadly than needed, describing both buses.
+- TC09 OCR misreads parts of the equation and legend but keeps "Year".
+- Handwritten OCR contains unrelated characters and incomplete lines. On the dim angled photo (TC11)
+  the OCR output is mostly noise and only the vision step carries the answer.
+
+## Not Merged: Ruled-Paper OCR Enhancement
+
+Yasar's branch adds an OpenCV step for blue-ruled notebook pages and a replacement
+`computer-lab-angled.jpeg`. On Windows it reportedly recovered "3. Visit Brightspace". On Linux,
+with the repository's samples, it changed no output: the candidate text was rejected on both
+handwritten photos, and OCR took about 2 s instead of 0.4 s. It also needs a new dependency
+(`opencv-python-headless`). It stays on the `yasaryalcin314` branch until the result reproduces
+on the repository's own photo. TC11 above therefore refers to the original angled photo.
