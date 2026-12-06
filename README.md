@@ -17,8 +17,8 @@ recognition (OCR), text generation (LLM), image recognition (vision model) and v
 
 ## Status
 
-OCR, the web UI and the LLM and vision service are real; speech-to-text is still a **stub** that
-returns fixed output. The checklist follows the work plan in the proposal; tick a box
+All five services are real (OCR, speech-to-text, LLM and vision, orchestrator, web UI). What is
+left is integration testing, the report, the presentation and the stretch goals. The checklist follows the work plan in the proposal; tick a box
 in the pull request that finishes the item.
 
 | Done | Item | Weeks | Owner | Branch |
@@ -26,12 +26,12 @@ in the pull request that finishes the item.
 | [x] | Repo, branches, folder structure, config files, Windows setup page | 10 | M1 | `main` |
 | [x] | Proposal drafted (`docs/proposal`) | 10-11 | M1, M3, M4 | `documentation` |
 | [x] | LLM and vision service: call the model server for `/describe` and `/answer` | 11-12 | M1 | `vision-llm` |
-| [ ] | Speech-to-text service: faster-whisper for `/transcribe` | 11-12 | M2 | `stt` |
+| [x] | Speech-to-text service: faster-whisper for `/transcribe` | 11-12 | M2 | `stt` |
 | [x] | OCR service: real text recognition for `/ocr` | 11-12 | M3 | `Abdelmounaim-Aouf` |
-| [ ] | Orchestrator: run OCR, vision and speech in parallel, then ask the LLM | 11-12 | M3 | `orchestrator` |
+| [x] | Orchestrator: run OCR, vision and speech in parallel, then ask the LLM | 11-12 | M3 | `orchestrator` |
 | [x] | Web UI: Gradio page and editable transcript | 11-12 | M4 | `Syed-Razi` |
-| [ ] | Test samples (photos, audio clips) and test plan in `samples/` | 11 | M5 | `yasaryalcin314` |
-| [ ] | Three-laptop network setup and timing tests | 12 | M2 | `sabit` |
+| [x] | Test samples (photos, audio clips) and test plan in `samples/` | 11 | M5 | `yasaryalcin314` |
+| [x] | Three-laptop network setup and timing tests | 12 | M2 | `sabit` |
 | [ ] | Integration testing and fixes | 12 | M1 | `main` |
 | [ ] | Voice generation with Piper (stretch) | 12 | M5 | `yasaryalcin314` |
 | [ ] | Final report (`docs/report`) | 12-13 | M4 | `documentation` |
@@ -53,6 +53,18 @@ depend on, and how to test.
 | M3 Abdelmounaim: orchestrator | [services/orchestrator/README.md](services/orchestrator/README.md) |
 | M4 Syed: web UI | [services/webui/README.md](services/webui/README.md) |
 | M5 Yasar: test data, Piper, presentation | [samples/README.md](samples/README.md) |
+
+## Quick start
+
+1. Have Ollama (the LLM and vision model runs there; `start` also starts a Docker container named `ollama`) and Python 3.12.
+2. `git pull` on `main`.
+3. **Windows:** double-click `start.bat`. **Linux / macOS:** `./start.sh`.
+
+That runs everything on this one laptop: it installs the packages on first run, downloads the model,
+starts all five services and opens the web page. Ctrl+C stops it.
+
+Across laptops, say which one this is: `start.bat two rtx3060`, `./start.sh three apu` (devices:
+`apu`, `rtx3060`, `rtx5070`). Add `--cuda` to run Whisper on an NVIDIA GPU. See `docs/network.md`.
 
 ## Setup
 
