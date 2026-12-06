@@ -66,6 +66,10 @@ LM Studio, Tailscale, the Python packages, firewall ports). **Start services** o
 
 `./run.sh --list` (or `.\run.ps1 -List`) shows which services run on this laptop and every URL.
 
+**Two or three laptops:** [docs/network.md](docs/network.md) covers the network, the firewall, a
+connection check (`python -m scripts.check_network`) and the timing runs for the report
+(`python -m scripts.timing`).
+
 ## Layouts
 
 Every laptop in a demo uses the same layout; `config/config.yaml` says which one and which laptop
