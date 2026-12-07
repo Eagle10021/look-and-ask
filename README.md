@@ -18,8 +18,8 @@ recognition (OCR), text generation (LLM), image recognition (vision model) and v
 ## Status
 
 All five services are real (OCR, speech-to-text, LLM and vision, orchestrator, web UI), and the
-web UI can read the answer aloud with Piper. What is left is the report, the presentation video
-and the multi-laptop timing comparison. The checklist follows the work plan in the proposal; tick a box
+web UI can read the answer aloud with Piper. The final report is in `docs/report` and the slides
+are in `docs/presentation`. The checklist follows the work plan in the proposal; tick a box
 in the pull request that finishes the item.
 
 | Done | Item | Weeks | Owner | Branch |
@@ -32,10 +32,10 @@ in the pull request that finishes the item.
 | [x] | Orchestrator: run OCR, vision and speech in parallel, then ask the LLM | 11-12 | M3 | `orchestrator` |
 | [x] | Web UI: Gradio page and editable transcript | 11-12 | M4 | `Syed-Razi` |
 | [x] | Test samples (photos, audio clips) and test plan in `samples/` | 11 | M5 | `yasaryalcin314` |
-| [x] | Three-laptop network setup and timing tests | 12 | M2 | `sabit` |
+| [ ] | Three-laptop network setup and timing tests (layouts and guide ready, not run yet) | 12 | M2 | `sabit` |
 | [x] | Integration testing and fixes | 12 | M1 | `main` |
 | [x] | Voice generation with Piper (stretch) | 12 | M5 | `yasaryalcin314` |
-| [ ] | Final report (`docs/report`) | 12-13 | M4 | `documentation` |
+| [x] | Final report (`docs/report`) | 12-13 | M4 | `documentation` |
 | [ ] | Presentation slides, demo script and video (`docs/presentation`) | 12-13 | M5 | `documentation` |
 
 Core scope is the full flow (photo, spoken question, answer) on one laptop. The three-laptop split
@@ -101,8 +101,8 @@ llama.cpp or LM Studio work too, set under `backend:` in `config/config.yaml`).
 
 ## Services
 
-Each service starts as a **stub** that returns fixed output, so the whole flow works from day one.
-Each owner replaces their stub (search for `TODO(M<n>)` in their `app.py`):
+Each service began as a stub that returned fixed output, so the whole flow worked from day one;
+every stub has since been replaced by the real implementation:
 
 ```
 services/
