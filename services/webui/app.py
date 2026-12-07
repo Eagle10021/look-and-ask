@@ -17,6 +17,7 @@ import gradio as gr
 import httpx
 
 from services.common import config
+from services.tts.speech import read_answer
 
 cfg = config.load()
 ORCHESTRATOR = config.url_of(cfg, "orchestrator")
@@ -123,6 +124,9 @@ with gr.Blocks(title="Look & Ask") as demo:
                 go = gr.Button("Ask", variant="primary")
         with gr.Column():
             answer = gr.Textbox(label="Answer", lines=6, elem_id="answer")
+            # Piper answer narration (M5)
+            speak = gr.Button("Read answer aloud")
+            spoken_answer = gr.Audio(label="Spoken answer (Piper)", interactive=False)
             timings = gr.Markdown(elem_id="timings")
             transcript = gr.Textbox(label="Question used (transcript)")
             ocr_text = gr.Textbox(label="Text on the page (OCR)", lines=4)
@@ -133,6 +137,12 @@ with gr.Blocks(title="Look & Ask") as demo:
         status = gr.Textbox(show_label=False, lines=4)
         gr.Button("Check services").click(service_status, outputs=status)
 
+    speak.click(read_answer, inputs=answer, outputs=spoken_answer, concurrency_limit=1)
+    # Clear the previous recording when a new answer arrives or inputs change.
+    answer.change(lambda: None, outputs=spoken_answer, queue=False)
+    photo.change(lambda: None, outputs=spoken_answer, queue=False)
+    voice.change(lambda: None, outputs=spoken_answer, queue=False)
+    typed.change(lambda: None, outputs=spoken_answer, queue=False)
     buttons = [transcribe_btn, go]
     # .then (not .success) so the buttons come back even when the request fails
     transcribe_btn.click(lock, outputs=buttons).then(

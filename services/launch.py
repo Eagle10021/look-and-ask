@@ -27,6 +27,8 @@ def install(cfg: dict) -> None:
     files = [REQUIREMENTS / "base.txt"]
     for service in config.local_services(cfg):
         files.append(REQUIREMENTS / f"{service}.txt")
+        if service == "webui":
+            files.append(REQUIREMENTS / "piper.txt")      # Read answer aloud
         if service == "stt" and cfg["cuda"]:
             files.append(REQUIREMENTS / "stt-cuda.txt")
     args = [sys.executable, "-m", "pip", "install"]

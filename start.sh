@@ -10,10 +10,10 @@ if [[ ! -x .venv/bin/python ]]; then
     fresh=1
 fi
 PY=.venv/bin/python
-if [[ -n "${fresh:-}" || ! -f .venv/.deps-ok ]]; then
+if [[ -n "${fresh:-}" || ! -f .venv/.deps-v2 ]]; then
     "$PY" -m pip install -q -r requirements/base.txt
     "$PY" -m pip install -q -r requirements/llm_vision.txt -r requirements/stt.txt -r requirements/ocr.txt \
-        -r requirements/orchestrator.txt -r requirements/webui.txt
-    touch .venv/.deps-ok
+        -r requirements/orchestrator.txt -r requirements/webui.txt -r requirements/piper.txt
+    touch .venv/.deps-v2
 fi
 exec "$PY" -m scripts.start "$@"

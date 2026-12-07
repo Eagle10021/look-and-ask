@@ -17,8 +17,9 @@ recognition (OCR), text generation (LLM), image recognition (vision model) and v
 
 ## Status
 
-All five services are real (OCR, speech-to-text, LLM and vision, orchestrator, web UI). What is
-left is integration testing, the report, the presentation and the stretch goals. The checklist follows the work plan in the proposal; tick a box
+All five services are real (OCR, speech-to-text, LLM and vision, orchestrator, web UI), and the
+web UI can read the answer aloud with Piper. What is left is the report, the presentation video
+and the multi-laptop timing comparison. The checklist follows the work plan in the proposal; tick a box
 in the pull request that finishes the item.
 
 | Done | Item | Weeks | Owner | Branch |
@@ -33,7 +34,7 @@ in the pull request that finishes the item.
 | [x] | Test samples (photos, audio clips) and test plan in `samples/` | 11 | M5 | `yasaryalcin314` |
 | [x] | Three-laptop network setup and timing tests | 12 | M2 | `sabit` |
 | [x] | Integration testing and fixes | 12 | M1 | `main` |
-| [ ] | Voice generation with Piper (stretch) | 12 | M5 | `yasaryalcin314` |
+| [x] | Voice generation with Piper (stretch) | 12 | M5 | `yasaryalcin314` |
 | [ ] | Final report (`docs/report`) | 12-13 | M4 | `documentation` |
 | [ ] | Presentation slides, demo script and video (`docs/presentation`) | 12-13 | M5 | `documentation` |
 
